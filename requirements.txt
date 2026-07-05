@@ -3,5 +3,4 @@ httpx>=0.27
 beautifulsoup4>=4.12
 pyyaml>=6.0
 flask>=3.0
-gunicorn>=21.0
 
