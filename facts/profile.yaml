@@ -1,0 +1,67 @@
+# Canonical structured facts. The scorer and generator treat this file as the
+# single source of truth — replace every TODO before real use.
+
+contact:
+  name: "TODO: Full Name"
+  email: "TODO: email"
+  phone: "TODO: phone"
+  location: "TODO: City, Country"
+  linkedin: "TODO: linkedin url"
+
+positioning:
+  headline: "TODO: one-line positioning (e.g. 'Consulting leader transitioning into applied-AI / AI-adoption roles')"
+  summary: >
+    TODO: 3-4 sentence narrative. Who you are, what you've done at what scale,
+    and why the AI transition is credible (name the artifacts — including this
+    pipeline).
+  targets:
+    roles: ["TODO: target role 1", "TODO: target role 2"]
+    locations: ["TODO: acceptable locations / remote policy"]
+    salary_floor: "TODO: minimum acceptable compensation"
+    ruled_out: ["TODO: anything you've decided against (e.g. >50% travel, fully on-site X)"]
+
+certifications:
+  held:
+    - "TODO: certification you actually hold (or delete this list)"
+  not_held_often_required:
+    - "TODO: certs postings keep asking for that you don't hold (used by the certifications hard gate)"
+
+work_authorization:
+  status: "TODO: e.g. 'EU citizen', 'US permanent resident'"
+  clearances: "TODO: none / details"
+
+roles:
+  - company: "TODO: Company"
+    title: "TODO: Title"
+    period: "TODO: 2020–2024"
+    scope: "TODO: team size, budget, remit"
+    highlights:
+      - "TODO: outcome with a number"
+      - "TODO: outcome with a number"
+
+skills:
+  expert: ["TODO: skills with deep evidence"]
+  working: ["TODO: solid but not deep"]
+  learning: ["TODO: in progress — be honest, the scorer uses this"]
+
+ai_artifacts:
+  - name: "Jobhunt agentic pipeline"
+    description: >
+      Built an agentic workflow on the Anthropic API: fetches and parses job
+      postings, scores fit against a codified rubric (hard gates + weighted
+      dimensions), generates grounded cover letters and resume variants from a
+      canonical fact base with an automated no-fabrication check, and maintains
+      a SQLite application tracker with follow-up dates pushed to Google
+      Calendar via MCP.
+  - name: "TODO: other AI artifacts"
+    description: "TODO"
+
+education:
+  - "TODO: degree, institution, year"
+
+stories:
+  # STAR stories the cover-letter generator may draw on. One per theme.
+  - theme: "TODO: e.g. leading change under ambiguity"
+    situation: "TODO"
+    action: "TODO"
+    result: "TODO: with a number"

@@ -1,0 +1,24 @@
+[project]
+name = "jobhunt"
+version = "0.1.0"
+description = "Agentic job application pipeline: fetch a posting, score fit against your rubric, generate tailored materials from your fact base, track everything with follow-up dates."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.60",
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+jobhunt = "jobhunt.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["jobhunt*"]

@@ -1,0 +1,111 @@
+# ============================================================
+# Fit rubric — the codified version of the judgment calls made
+# across your applications so far.
+#
+# Structure:
+#   hard_gates          — binary disqualifiers. Any FAIL => verdict "no-go",
+#                         regardless of how good the weighted score looks.
+#   dimensions          — weighted 0-10 scores, combined into a 0-100 fit score.
+#   honest_mismatches   — patterns the scorer must call out explicitly instead
+#                         of papering over (the "Accenture engineering bar"
+#                         lesson: a role can score well on paper while the
+#                         org's actual bar for the role doesn't match you).
+#   thresholds          — score cutoffs for the apply / stretch / skip verdict.
+#
+# Tune everything below. The scorer quotes this file verbatim to the model,
+# so the descriptions ARE the scoring instructions — write them the way you'd
+# brief a sharp recruiter friend.
+# ============================================================
+
+hard_gates:
+  - id: certifications
+    name: Required certifications / credentials
+    description: >
+      FAIL if the posting makes a certification, license, or credential a
+      non-negotiable requirement ("must hold", "required", "active") that the
+      candidate does not currently hold per the fact base. Preferred/nice-to-have
+      certifications are NOT a gate — score them under dimensions instead.
+  - id: work_authorization
+    name: Work authorization / location
+    description: >
+      FAIL if the role requires citizenship, an existing security clearance,
+      or on-site presence in a location the candidate has ruled out per the
+      fact base. Hybrid/remote ambiguity is not a fail — mark UNKNOWN and note it.
+  - id: hard_experience_floor
+    name: Non-negotiable experience floor
+    description: >
+      FAIL only if the posting states a hard, specific floor the candidate
+      clearly misses by a wide margin (e.g. "10+ years managing P&L" against a
+      fact base with none). Soft floors ("5+ years preferred") are dimension
+      material, not gates.
+
+dimensions:
+  - id: core_skills
+    name: Core skills match
+    weight: 30
+    description: >
+      Overlap between the posting's must-have skills/responsibilities and the
+      fact base. Score on demonstrated evidence (projects, outcomes), not
+      keyword presence.
+  - id: domain
+    name: Domain / industry fit
+    weight: 20
+    description: >
+      How much the candidate's domain background transfers. Adjacent domains
+      with a credible bridge story score mid-range; cold domains score low.
+  - id: seniority
+    name: Seniority / scope alignment
+    weight: 15
+    description: >
+      Whether the role's scope (IC/lead/manager, org size, ambiguity level)
+      matches the level the candidate is targeting. Both under- and
+      over-leveling reduce the score.
+  - id: ai_transition
+    name: AI-transition story strength
+    weight: 20
+    description: >
+      How naturally this role advances the transition into AI-adoption /
+      applied-AI work, and how strong the candidate's demonstrable AI artifacts
+      (this pipeline included) land for THIS role's hiring loop.
+  - id: practicals
+    name: Compensation / logistics
+    weight: 15
+    description: >
+      Salary band vs. target, location/remote policy, travel expectations.
+      Score UNKNOWN items at 5 and list them in the notes.
+
+honest_mismatches:
+  guidance: >
+    Beyond the numeric score, explicitly flag structural mismatches a hopeful
+    read would gloss over. For each, state the issue plainly, rate severity
+    (low/medium/high), and recommend how to handle it (address in cover letter,
+    ask in first call, or treat as a de facto disqualifier). Patterns to watch:
+  patterns:
+    - id: engineering_bar
+      description: >
+        The org's real bar for this title is deep hands-on engineering
+        (production coding interviews, systems design rounds) even though the
+        posting reads consultative/strategic. If the fact base doesn't support
+        that interview loop, say so — this is the Accenture lesson.
+    - id: title_inflation
+      description: >
+        The title suggests strategy/leadership but the responsibilities read
+        as junior execution work, or vice versa.
+    - id: unicorn_posting
+      description: >
+        The posting stacks 3+ full roles into one (sell + build + operate).
+        Flag what the org will most likely actually optimize for in hiring.
+    - id: ai_washing
+      description: >
+        "AI" appears in the title but the responsibilities show no real AI
+        surface — the transition story would stall here.
+
+thresholds:
+  apply: 70        # score >= 70 and all gates pass  -> "apply"
+  stretch: 50      # score >= 50 and all gates pass  -> "stretch" (apply with eyes open)
+  # below stretch, or any gate FAIL                  -> "skip" / "no-go"
+
+settings:
+  # Days after application to schedule follow-ups (pushed to Google Calendar
+  # by the apply skill, and exportable as .ics).
+  followup_days: [5, 12]
